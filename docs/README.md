@@ -8,11 +8,13 @@ Made as the final assignment in the course *Programmering med Python*.
 
 ```bash
 git clone https://github.com/wectoz/server_inventory_tool.git
-cd server_inventory_tool
+cd server_inventory_tool/code
 python3 main.py
 ```
 
 You need Python 3 and nothing else. `servers.json` comes with four example servers.
+
+The code lies in `code/` and the documentation in `docs/`. The examples in this file are run from inside `code/`. From the project root, write `python3 code/main.py` instead.
 
 The checks use `ping -c 1 -W 2`, which works on Linux and WSL (tested on Ubuntu in WSL). They do not work on Windows without WSL, and may be unreliable on macOS.
 
@@ -83,7 +85,7 @@ Add `--verbose` to see which data file is used and the exact `ping` command that
 
 ```
 $ python3 main.py --check dev01 --verbose
-Using data file: servers.json
+Using data file: /home/you/server_inventory_tool/code/servers.json
 Running: ping -c 1 -W 2 localhost
 NAME       ADDRESS         ENVIRONMENT     ROLE            STATUS     LAST CHECKED
 -----------------------------------------------------------------------------
@@ -94,7 +96,7 @@ This is useful when a check gives a result you didn't expect, since you can copy
 
 ## Data file
 
-The program uses `servers.json` in the current folder. Set `INVENTORY_DATAFILE` to use another file:
+The program uses the `servers.json` that lies next to `main.py` in `code/`, no matter which folder you run it from. Set `INVENTORY_DATAFILE` to use another file:
 
 ```bash
 INVENTORY_DATAFILE=my_servers.json python3 main.py --list
@@ -119,7 +121,7 @@ Each server looks like this:
 
 ## Reports
 
-`--export` or menu option 7 saves two files in `reports/`:
+`--export` or menu option 7 saves two files in a `reports/` folder, inside the folder you run the program from (`code/reports/` if you follow the examples):
 
 - a CSV file with every server, such as `reports/inventory_2026-11-17_1530.csv`
 - a text summary, such as `reports/summary_2026-11-17_1530.txt`, that counts the servers by status, for all servers and for each environment
@@ -138,12 +140,14 @@ The names include the date and time, so a new export doesn't overwrite an old on
 
 | File | What it does |
 |---|---|
-| `main.py` | Starting point. Reads the flags, or starts the menu if there are none |
-| `menu.py` | The text menu, and the functions that show, find and filter servers |
-| `storage.py` | Loads and saves the JSON file, exports the CSV report and the summary |
-| `checks.py` | Pings servers and updates their status |
-| `servers.json` | The server data |
-| `EXPLANATION.md` | Written explanation of the code (in Swedish) |
+| `code/main.py` | Starting point. Reads the flags, or starts the menu if there are none |
+| `code/menu.py` | The text menu, and the functions that show, find and filter servers |
+| `code/storage.py` | Loads and saves the JSON file, exports the CSV report and the summary |
+| `code/checks.py` | Pings servers and updates their status |
+| `code/servers.json` | The server data |
+| `docs/README.md` | This file |
+| `docs/EXPLANATION.md` | Written explanation of the code (in Swedish) |
+| `docs/REFLEKTION.md` | Reflection on the design choices and on use in a larger environment (in Swedish) |
 
 The menu and the flags use the same functions, so each piece of logic exists in one place.
 

@@ -5,7 +5,7 @@
     "environment": "prod",
     "role": "webserver",
     "status": "up",
-    "last_checked": "2026-11-17 15:28"
+    "last_checked": "2026-11-26 12:18"
   },
   {
     "name": "db01",
@@ -13,7 +13,7 @@
     "environment": "prod",
     "role": "database",
     "status": "up",
-    "last_checked": "2026-11-17 15:28"
+    "last_checked": "2026-11-21 13:35"
   },
   {
     "name": "test01",
@@ -21,7 +21,7 @@
     "environment": "test",
     "role": "testserver",
     "status": "down",
-    "last_checked": "2026-11-17 15:28"
+    "last_checked": "2026-11-21 13:35"
   },
   {
     "name": "dev01",
@@ -29,6 +29,6 @@
     "environment": "dev",
     "role": "devserver",
     "status": "up",
-    "last_checked": "2026-11-17 15:28"
+    "last_checked": "2026-11-26 12:12"
   }
 ]

@@ -15,7 +15,9 @@ def main():
     parser.add_argument('--environment', metavar='ENV', help='Only show servers in this environment (use with --list)')
     parser.add_argument('--verbose', action='store_true', help='Show more details, such as the data file and the ping command')
     args = parser.parse_args()
-    filename = os.environ.get('INVENTORY_DATAFILE', 'servers.json')
+    # Default: servers.json next to this file, so the program works from any folder
+    default_file = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'servers.json')
+    filename = os.environ.get('INVENTORY_DATAFILE', default_file)
     if args.verbose:
         print(f"Using data file: {filename}")
     servers = load_servers(filename)

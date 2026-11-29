@@ -53,6 +53,8 @@ CSV-rapporten är till för människor. Den är en tabell med en rubrikrad och e
 
 ## 4. Moduler och funktioner
 
+Koden ligger i mappen `code/` och dokumenten i `docs/`.
+
 - **`main.py`** är startpunkten. `main()` läser flaggorna och miljövariabeln, laddar servrarna och startar antingen menyn eller gör det flaggan säger.
 - **`menu.py`** har textmenyn i `run_menu` och funktionerna som visar och hittar servrar: `print_servers`, `find_server` och `filter_by_environment`. Här finns också `ask` och `ask_name`, som frågar igen tills användaren har skrivit ett giltigt värde.
 - **`storage.py`** sköter filerna: `load_servers` och `save_servers` för datafilen, och `export_csv` och `export_summary` för rapporterna. `report_path` bygger rapporternas filnamn och `count_statuses` räknar servrarna per status.
@@ -66,7 +68,7 @@ Menyn och kommandoraden använder samma funktioner. Till exempel anropar både m
 |---|---|---|
 | `json` | `load_servers`, `save_servers` | Läsa och spara datafilen |
 | `csv` | `export_csv` | Skriva rapporten med rubrikrad |
-| `os` | `main()` | Läsa miljövariabeln `INVENTORY_DATAFILE` |
+| `os` | `main()` | Läsa miljövariabeln `INVENTORY_DATAFILE` och hitta `servers.json` bredvid `main.py` |
 | `pathlib` | `load_servers`, `report_path` | Kolla om datafilen finns och skapa katalogen `reports/` |
 | `datetime` | `check_server`, `report_path` | Tiden för senaste kontroll och datum i rapportens filnamn |
 | `subprocess` | `ping` | Köra kommandot `ping` |
